@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Académico 607</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; transition: 0.5s; background: #f4f4f4; }
+        nav { display: flex; justify-content: center; background: #000; padding: 10px; position: sticky; top: 0; z-index: 100; }
+        nav a { color: white; padding: 10px 15px; text-decoration: none; font-weight: bold; font-size: 12px; }
+        .container { max-width: 1000px; margin: 20px auto; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        
+        section { display: none; }
+        section:target { display: block; animation: fadeIn 0.5s; }
+        #inicio { display: block; text-align: center; }
+
+        /* Colores Dinámicos */
+        body:has(#materia1:target) { background: #e74c3c; }
+        body:has(#materia2:target) { background: #e67e22; }
+        body:has(#materia3:target) { background: #9b59b6; }
+        body:has(#materia4:target) { background: #f1c40f; }
+        body:has(#materia5:target) { background: #3498db; }
+        body:has(#editores:target) { background: #000; color: white; }
+        body:has(#editores:target) .container { background: #111; color: white; border: none; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+        .img-docente { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #ddd; }
+        .img-libro { width: 100%; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; font-size: 14px; }
+        th { background: rgba(0,0,0,0.05); }
+
+        /* Estilos Editores */
+        .equipo-nombre { color: #f1c40f; font-style: italic; font-size: 1.2em; margin-bottom: 20px; display: block; }
+        .grid-editores { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 20px; }
+        .card-editor { text-align: center; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 15px; border: 1px solid #333; }
+        .card-editor img { width: 160px; height: 160px; border-radius: 15px; object-fit: cover; border: 2px solid #444; }
+        
+        .btn-historial { background: #f1c40f; color: black; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .historial-texto { display: none; font-size: 12px; color: #ccc; margin-top: 10px; font-style: italic; padding-top: 10px; border-top: 1px solid #333; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+    <script>
+        function toggleHistorial(id) {
+            const h = document.getElementById(id);
+            h.style.display = (h.style.display === 'block') ? 'none' : 'block';
+        }
+    </script>
+</head>
+<body>
+
+<nav>
+    <a href="#materia1">Variaciones</a>
+    <a href="#materia2">Historia</a>
+    <a href="#materia3">Comunicación</a>
+    <a href="#materia4">Psicología</a>
+    <a href="#materia5">TIC's</a>
+    <a href="#editores">Editores</a>
+</nav>
+
+<div class="container">
+    <section id="inicio">
+        <h1>Portal Académico 607</h1>
+        <p>Problema Laboral</p>
+    </section>
+
+    <section id="materia1">
+        <h1>Taller de pensamiento variacional 2</h1>
+        <div class="grid">
+            <div>
+                <img src="manuela.jpg" class="img-docente">
+                <p><strong>Docente:</strong> Manuela Mendoza Pérez</p>
+                <table>
+                    <tr><th>Día</th><th>Horario</th></tr>
+                    <tr><td>Lunes</td><td>7:00 - 07:50</td></tr>
+                    <tr><td>Viernes</td><td>1:30 - 3:10</td></tr>
+                </table>
+            </div>
+            <img src="variaciones.jpg" class="img-libro">
+        </div>
+    </section>
+
+    <section id="materia2">
+        <h1>Conciencia histórica 3</h1>
+        <div class="grid">
+            <div>
+                <img src="giovani.jpg" class="img-docente">
+                <p><strong>Docente:</strong> Sergio Giovanni Martínez Vázques</p>
+                <table>
+                    <tr><th>Día</th><th>Horario</th></tr>
+                    <tr><td>Lunes</td><td>3:10 - 4:00</td></tr>
+                    <tr><td>Jueves</td><td>1:30 - 3:10</td></tr>
+                </table>
+            </div>
+            <img src="historia.jpg" class="img-libro">
+        </div>
+    </section>
+
+    <section id="materia3">
+        <h1>Comunicación y sociedad 2</h1>
+        <div class="grid">
+            <div>
+                <img src="casso.jpg" class="img-docente">
+                <p><strong>Docente:</strong> Luis Ángel Casso Castelán</p>
+                <table>
+                    <tr><th>Día</th><th>Horario</th></tr>
+                    <tr><td>Martes</td><td>2:20 - 3:10</td></tr>
+                    <tr><td>Miércoles</td><td>6:10 - 7:00</td></tr>
+                    <tr><td>Viernes</td><td>07:00 - 07:50</td></tr>
+                </table>
+            </div>
+            <img src="comunicacion.jpg" class="img-libro">
+        </div>
+    </section>
+
+    <section id="materia4">
+        <h1>Psicología 2</h1>
+        <div class="grid">
+            <div>
+                <img src="piña.jpg" class="img-docente">
+                <p><strong>Docente:</strong> Berta Gabriela Piña</p>
+                <table>
+                    <tr><th>Día</th><th>Horario</th></tr>
+                    <tr><td>Martes</td><td>6:10 - 7:00</td></tr>
+                    <tr><td>Miércoles</td><td>5:20 - 6:10</td></tr>
+                    <tr><td>Viernes</td><td>3:10 - 4:00</td></tr>
+                </table>
+            </div>
+            <img src="psicologia.jpg" class="img-libro">
+        </div>
+    </section>
+
+    <section id="materia5">
+        <h1>Tecnología de la información y la comunicación cuatro (TIC's)</h1>
+        <div class="grid">
+            <div>
+                <img src="enrique.jpg" class="img-docente">
+                <p><strong>Docente:</strong> Enrique García de la Rosa</p>
+                <table>
+                    <tr><th>Día</th><th>Horario</th></tr>
+                    <tr><td>Lunes</td><td>5:20 - 6:10</td></tr>
+                    <tr><td>Martes</td><td>3:10 - 5:20</td></tr>
+                    <tr><td>Miércoles</td><td>2:20 - 4:00</td></tr>
+                    <tr><td>Jueves</td><td>4:30 - 6:10</td></tr>
+                </table>
+            </div>
+            <img src="tics.jpg" class="img-libro">
+        </div>
+    </section>
+
+    <section id="editores">
+        <h1>Editores</h1>
+        <span class="equipo-nombre">Equipo: Código con Café</span>
+        <div class="grid-editores">
+            <div class="card-editor">
+                <img src="milagros.jpg">
+                <p><strong>Milagros Crystal Espinosa Nuñez</strong><br>17 años</p>
+                <button class="btn-historial" onclick="toggleHistorial('h1')">Ver Historial</button>
+                <div id="h1" class="historial-texto">Especialista en Taller de pensamiento variacional 2.</div>
+            </div>
+            <div class="card-editor">
+                <img src="rossy.jpg">
+                <p><strong>Rossy Michell De león Hernández</strong><br>19 años</p>
+                <button class="btn-historial" onclick="toggleHistorial('h2')">Ver Historial</button>
+                <div id="h2" class="historial-texto">Especialista en Conciencia histórica 3.</div>
+            </div>
+            <div class="card-editor">
+                <img src="yuli.jpg">
+                <p><strong>Yuliana Gutiérrez Hinojosa</strong><br>17 años</p>
+                <button class="btn-historial" onclick="toggleHistorial('h3')">Ver Historial</button>
+                <div id="h3" class="historial-texto">Especialista en Comunicación y sociedad 2.</div>
+            </div>
+            <div class="card-editor">
+                <img src="angel.jpg">
+                <p><strong>Angel Rosas Morgado</strong><br>17 años</p>
+                <button class="btn-historial" onclick="toggleHistorial('h4')">Ver Historial</button>
+                <div id="h4" class="historial-texto">Especialista en Psicología 2.</div>
+            </div>
+            <div class="card-editor">
+                <img src="vero.jpg">
+                <p><strong>Verónica Santiago Guerra</strong><br>17 años</p>
+                <button class="btn-historial" onclick="toggleHistorial('h5')">Ver Historial</button>
+                <div id="h5" class="historial-texto">Especialista en Diseño Digital (TIC's).</div>
+            </div>
+            <div class="card-editor">
+                <img src="medina.jpg">
+                <p><strong>Jhossan Emmanuel Medina Reyes</strong><br>18 años</p>
+                <button class="btn-historial" onclick="toggleHistorial('h6')">Ver Historial</button>
+                <div id="h6" class="historial-texto">Especialista en Desarrollo Web (TIC's).</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
